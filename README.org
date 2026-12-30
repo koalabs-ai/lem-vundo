@@ -2,6 +2,8 @@
 
 Every state that your text has had, as a tree. Lem forgets what you undid as soon as you type something else; with this package nothing is lost. Inspired by vundo for Emacs.
 
+[[file:demo/vundo.gif]]
+
 Works with Lem 2.3.0 and with the development version.
 
 * Install
