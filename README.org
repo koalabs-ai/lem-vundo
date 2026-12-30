@@ -1,0 +1,41 @@
+#+TITLE: lem-vundo
+
+Every state that your text has had, as a tree. Lem forgets what you undid as soon as you type something else; with this package nothing is lost. Inspired by vundo for Emacs.
+
+Works with Lem 2.3.0 and with the development version.
+
+* Install
+
+Clone it and load it from =init.lisp=:
+
+#+begin_src lisp
+(asdf:load-asd #p"/path/to/lem-vundo/lem-vundo.asd")
+(asdf:load-system "lem-vundo")
+
+(define-key *global-keymap* "C-x u" 'lem-vundo:vundo)
+#+end_src
+
+* Use
+
+| Key          | What it does                   |
+|--------------+--------------------------------|
+| ← → (b f)    | one change back or forward     |
+| ↑ ↓ (p n)    | the other branch               |
+| s            | the saved state                |
+| a e          | the start, the end of the line |
+| Return       | stay here                      |
+| q            | leave it all as it was         |
+
+The text changes while you move. The undo and redo of Lem keep working as always. The tree lives while the buffer is open; it is not saved to disk.
+
+* Tests
+
+=scripts/test.lisp= runs them with the libraries of a Lem source folder:
+
+#+begin_src sh
+sbcl --non-interactive --load /path/to/lem/.qlot/setup.lisp --load scripts/test.lisp
+#+end_src
+
+* License
+
+MIT
